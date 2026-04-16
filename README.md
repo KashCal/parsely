@@ -18,6 +18,16 @@ result.confidence // HIGH
 ### Gradle (Kotlin DSL)
 
 ```kotlin
+repositories {
+    maven {
+        url = uri("https://maven.pkg.github.com/KashCal/parsely")
+        credentials {
+            username = project.findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR")
+            password = project.findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN")
+        }
+    }
+}
+
 dependencies {
     implementation("org.onekash.parsely:parsely:0.1.0")
 }
@@ -26,20 +36,22 @@ dependencies {
 ### Gradle (Groovy)
 
 ```groovy
+repositories {
+    maven {
+        url = uri("https://maven.pkg.github.com/KashCal/parsely")
+        credentials {
+            username = project.findProperty("gpr.user") ?: System.getenv("GITHUB_ACTOR")
+            password = project.findProperty("gpr.key") ?: System.getenv("GITHUB_TOKEN")
+        }
+    }
+}
+
 dependencies {
     implementation 'org.onekash.parsely:parsely:0.1.0'
 }
 ```
 
-### Maven
-
-```xml
-<dependency>
-    <groupId>org.onekash.parsely</groupId>
-    <artifactId>parsely</artifactId>
-    <version>0.1.0</version>
-</dependency>
-```
+> **Note:** GitHub Packages requires authentication. Add `gpr.user` and `gpr.key` (a [personal access token](https://github.com/settings/tokens) with `read:packages` scope) to your `~/.gradle/gradle.properties`.
 
 ## Examples
 

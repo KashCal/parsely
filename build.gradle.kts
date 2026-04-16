@@ -34,6 +34,8 @@ tasks.test {
 publishing {
     publications {
         create<MavenPublication>("maven") {
+            groupId = "org.onekash.parsely"
+            artifactId = "parsely"
             from(components["java"])
 
             pom {
@@ -58,6 +60,16 @@ publishing {
                     developerConnection.set("scm:git:ssh://github.com/KashCal/parsely.git")
                     url.set("https://github.com/KashCal/parsely")
                 }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/KashCal/parsely")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
             }
         }
     }
